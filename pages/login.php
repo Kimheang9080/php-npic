@@ -4,8 +4,8 @@ $usernameErr = $passwordErr = '';
 if (isset($_POST['username'], $_POST['password'])) {
   $username = trim($_POST['username']);
   $password = trim($_POST['password']);
-}
-if (empty($username)) {
+
+  if (empty($username)) {
   $usernameErr = 'Please input username!';
 }
 if (empty($password)) {
@@ -14,11 +14,14 @@ if (empty($password)) {
 if (empty($usernameErr) && empty($passwordErr)) {
   $user = logUserIN($username, $password);
   if ($user !== false) {
-    $_SESSION['user_id'] = $user->id;
+    $_SESSION['user_id'] = $user->user_id;
     header('Location: ./?page=dashboard');
+    exit();
   } else {
     echo '<div class = "alert alert-danger" role="alert">login failed!</div>';
   }
+}
+
 }
 
 

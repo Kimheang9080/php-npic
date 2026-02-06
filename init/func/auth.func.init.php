@@ -49,7 +49,7 @@ function loggedInUser(){
         return null;
     }
     $user_id =$_SESSION['user_id'];
-    $query= $db->prepare('SELECT * FROM tbl_users WHERE id = ?');
+    $query= $db->prepare('SELECT * FROM tbl_users WHERE user_id = ?');
     $query->bind_param('d', $user_id);
     $query->execute();
     $result = $query->get_result();
